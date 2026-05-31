@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Master Emad Elnaggar | التطبيقات التعليمية الفاخرة</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<!-- Font Awesome 6 -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Lightbox CSS لمعاينة الصور -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/css/lightgallery-bundle.min.css">
+
+<!-- Vanilla Tilt JS للتأثير ثلاثي الأبعاد -->
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.0/dist/vanilla-tilt.min.js"></script>
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: radial-gradient(ellipse at 20% 30%, #0a1f3e 0%, #030a18 70%, #010308 100%);
+    color: #f0f3fc;
+    font-family: 'Cairo', sans-serif;
+    line-height: 1.5;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* خلفية متحركة بطيئة جداً مع بارالاكس */
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120%;
+    background-image: radial-gradient(2px 2px at 20px 30px, rgba(255,215,106,0.12), transparent),
+                      radial-gradient(1px 1px at 80px 250px, rgba(255,215,106,0.18), transparent),
+                      radial-gradient(3px 3px at 300px 500px, rgba(255,215,106,0.08), transparent);
+    background-size: 55px 55px, 100px 100px, 150px 150px;
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+    transform: translateZ(0);
+  }
+
+  /* تأثير بارالاكس للخلفية */
+  .parallax-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(10,31,62,0.3), rgba(1,3,8,0.8));
+    pointer-events: none;
+    z-index: 1;
+    transform: translateZ(0);
+  }
+
+  .container {
+    width: 92%;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 3;
+    padding: 16px 0 30px 0;
+  }
+
+  /* ===== HEADER ===== */
+  header {
+    text-align: center;
+    padding: 10px 15px 10px 15px;
+    margin-top: 0;
+  }
+
+  .logo {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.5)) drop-shadow(0 8px 20px rgba(0,0,0,0.4));
+    transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1), filter 0.3s;
+    margin-bottom: 8px;
+    animation: floatLogo 4s ease-in-out infinite;
+  }
+
+  @keyframes floatLogo {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .logo:hover {
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 28px rgba(255, 215, 0, 0.7));
+  }
+
+  h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FFE6A3 0%, #FFD966 40%, #F5B042 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: -0.5px;
+    margin-top: 0;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+  }
+
+  .line {
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, #ffd76a, #f7b42c, #ffd76a);
+    margin: 12px auto;
+    border-radius: 10px;
+    box-shadow: 0 0 8px rgba(255,215,106,0.6);
+  }
+
+  /* تأثير الكتابة التلقائي */
+  .typing-container {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .typing-text {
+    font-size: 1.2rem;
+    font-weight: 500;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 50px;
+    color: #FFECB3;
+    direction: ltr;
+    min-width: 280px;
+  }
+
+  .typing-text span {
+    font-weight: 700;
+    color: #FFD966;
+  }
+
+  .cursor {
+    display: inline-block;
+    width: 3px;
+    margin-right: 4px;
+    background-color: #FFD966;
+    animation: blink 0.8s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* ===== GRID ===== */
+  .apps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 32px;
+    margin-top: 32px;
+  }
+
+  /* بطاقات فاخرة مع تأثير الزجاج المتجمد الديناميكي و 3D Tilt */
+  .card {
+    background: rgba(15, 30, 55, 0.55);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 215, 106, 0.35);
+    border-radius: 32px;
+    padding: 28px 22px 26px;
+    transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.5s ease, backdrop-filter 0.3s, background 0.3s, box-shadow 0.3s;
+    transform-style: preserve-3d;
+  }
+
+  /* تأثير الزجاج المتجمد الديناميكي - يتحسن عند التمرير */
+  .card:hover {
+    background: rgba(15, 30, 55, 0.75);
+    backdrop-filter: blur(16px);
+    border-color: rgba(255, 215, 106, 0.7);
+    box-shadow: 0 25px 45px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255,215,106,0.2);
+  }
+
+  /* تأثير الضوء المار (Shine) */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 80%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+    transform: skewX(-15deg);
+    transition: left 0.6s;
+    pointer-events: none;
+  }
+
+  .card:hover::before {
+    left: 150%;
+  }
+
+  .card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .number {
+    width: 54px;
+    height: 54px;
+    background: linear-gradient(145deg, #FFE28C, #F5B042);
+    color: #0a1428;
+    font-weight: 900;
+    font-size: 1.6rem;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px auto;
+    box-shadow: 0 10px 14px -6px rgba(0,0,0,0.4);
+    transition: 0.2s;
+  }
+
+  .badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #FFD966, #F5A623);
+    color: #0a0f1e;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    z-index: 5;
+  }
+
+  .app-title {
+    font-size: 1.9rem;
+    text-align: center;
+    font-weight: 800;
+    background: linear-gradient(130deg, #FFF1C1, #FFD966);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    margin-top: 6px;
+    margin-bottom: 6px;
+  }
+
+  .app-sub {
+    text-align: center;
+    font-weight: 600;
+    font-size: 1rem;
+    color: #FFE3A4;
+    margin-bottom: 12px;
+  }
+
+  .desc {
+    line-height: 1.7;
+    text-align: center;
+    font-size: 0.95rem;
+    margin: 16px 0 18px;
+    color: #eef3ff;
+    background: rgba(0,0,0,0.25);
+    padding: 12px;
+    border-radius: 24px;
+  }
+
+  .screens {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  .screens img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    background: #0d172c;
+    padding: 8px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,215,106,0.3);
+    transition: 0.3s all ease;
+    box-shadow: 0 10px 18px -8px black;
+    cursor: pointer;
+  }
+
+  .screens img:hover {
+    transform: scale(1.03);
+    border-color: #ffd966;
+    box-shadow: 0 0 15px rgba(255,220,100,0.5);
+  }
+
+  .placeholder {
+    height: 280px;
+    background: linear-gradient(145deg, #101d36, #071126);
+    border: 2px dashed rgba(255,215,106,0.5);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: 500;
+    color: #ffdfa0;
+    backdrop-filter: blur(4px);
+    font-size: 0.9rem;
+    transition: 0.2s;
+    gap: 8px;
+  }
+
+  .free {
+    background: rgba(10, 130, 70, 0.75);
+    backdrop-filter: blur(5px);
+    padding: 10px;
+    border-radius: 40px;
+    text-align: center;
+    font-weight: 700;
+    margin: 12px 0 8px;
+    color: #e9ffdb;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+  }
+
+  .download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    background: linear-gradient(95deg, #FFD966, #F5A623);
+    color: #0a0f1e;
+    font-weight: 800;
+    padding: 14px 10px;
+    border-radius: 60px;
+    margin-top: 18px;
+    transition: 0.25s;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    font-size: 1.1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .download::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s, height 0.4s;
+  }
+
+  .download:active::after {
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+  }
+
+  .download i {
+    font-size: 1.2rem;
+    color: #1f2a44;
+    transition: transform 0.3s;
+  }
+
+  .download:hover i {
+    transform: translateY(3px);
+  }
+
+  .download:hover {
+    transform: scale(1.02);
+    background: linear-gradient(95deg, #FFE28C, #FFB347);
+    box-shadow: 0 10px 22px rgba(255,200,60,0.4);
+    gap: 14px;
+  }
+
+  /* STATS SECTION */
+  .stats-bottom {
+    margin: 50px auto 30px;
+    text-align: center;
+  }
+
+  .stats-container {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    text-align: center;
+    background: rgba(255,215,106,0.08);
+    backdrop-filter: blur(8px);
+    padding: 18px 32px;
+    border-radius: 80px;
+    border: 1px solid rgba(255,215,106,0.3);
+    transition: 0.3s;
+    min-width: 160px;
+  }
+
+  .stat-item:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,215,106,0.6);
+    background: rgba(255,215,106,0.12);
+  }
+
+  .stat-number {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: #FFD966;
+    direction: ltr;
+    display: inline-block;
+  }
+
+  .stat-label {
+    font-size: 0.95rem;
+    margin-right: 8px;
+    font-weight: 500;
+  }
+
+  /* FOOTER */
+  footer {
+    margin-top: 20px;
+    padding: 30px 20px 30px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    border-radius: 48px 48px 28px 28px;
+    text-align: center;
+    border-top: 1px solid rgba(255, 215, 106, 0.4);
+    border-bottom: 1px solid rgba(255, 215, 106, 0.2);
+  }
+
+  .footer-logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .footer-logo {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 12px rgba(255,215,0,0.3));
+    transition: 0.2s;
+    opacity: 0.9;
+  }
+
+  .footer-logo:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 12px gold);
+  }
+
+  .copyright-text {
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 6px 14px;
+    border-radius: 50px;
+    display: inline-block;
+    color: #ffeca6;
+    font-weight: 500;
+    direction: ltr;
+  }
+
+  .footer-name {
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #FFD966;
+    margin: 6px 0 4px;
+    letter-spacing: -0.3px;
+  }
+
+  .footer-text {
+    opacity: 0.85;
+    font-size: 0.9rem;
+    margin-top: 12px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  hr {
+    width: 80px;
+    margin: 15px auto;
+    border-color: rgba(255,215,106,0.3);
+  }
+
+  /* تحسينات Responsive */
+  @media (max-width: 768px) {
+    .container {
+      width: 94%;
+      padding: 8px 0 20px;
+    }
+    .logo {
+      width: 130px;
+      height: 130px;
+      margin-bottom: 5px;
+    }
+    h1 {
+      font-size: 1.9rem;
+    }
+    .typing-text {
+      font-size: 0.9rem;
+      min-width: 240px;
+    }
+    .stats-container {
+      gap: 15px;
+    }
+    .stat-item {
+      padding: 10px 18px;
+      min-width: 120px;
+    }
+    .stat-number {
+      font-size: 1.5rem;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+    }
+    .screens img, .placeholder {
+      height: 200px;
+    }
+    .footer-logo {
+      width: 58px;
+      height: 58px;
+    }
+  }
+
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .logo {
+      width: 250px;
+      height: 250px;
+    }
+    .screens img, .placeholder {
+      height: 240px;
+    }
+  }
+
+  ::selection {
+    background: #FFD966;
+    color: #0a1022;
+  }
+</style>
+</head>
+<body>
+
+<div class="parallax-bg"></div>
+
+<div class="container">
+  <header>
+    <img class="logo" src="https://res.cloudinary.com/dar1qf8p7/image/upload/v1780257025/elnaggar_sy5af2.png" alt="Master Emad Logo">
+    <h1>Master Emad Elnaggar</h1>
+    <div class="line"></div>
+    
+    <!-- تأثير الكتابة التلقائي -->
+    <div class="typing-container">
+      <div class="typing-text">
+        <span id="typed-output"></span><span class="cursor">|</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="apps-grid">
+    <!-- APP 1 -->
+    <div class="card" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-max-glare="0.3" data-tilt-scale="1.02">
+      <div class="badge"><i class="fas fa-fire"></i> الأكثر تحميلاً</div>
+      <div class="number">1</div>
+      <h2 class="app-title">MasterEmadAge</h2>
+      <div class="app-sub">📅 حساب السن أول أكتوبر</div>
+      <div class="desc">يقوم التطبيق بحساب السن في أول أكتوبر للعام الحالي اعتمادًا على تاريخ الميلاد بدقة وسرعة.</div>
+      <div class="screens">
+        <img src="https://res.cloudinary.com/dar1qf8p7/image/upload/v1780257610/age1_fw0jsd.jpg" alt="Age App Screen 1" class="gallery-img">
+        <img src="https://res.cloudinary.com/dar1qf8p7/image/upload/v1780257610/age2_kg2p0t.jpg" alt="Age App Screen 2" class="gallery-img">
+      </div>
+      <div class="free"><i class="fas fa-check-circle"></i> مجاني بالكامل - بدون إعلانات</div>
+      <a href="#" class="download"><i class="fas fa-download"></i> تحميل APK</a>
+    </div>
+
+    <!-- APP 2 -->
+    <div class="card" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-max-glare="0.3" data-tilt-scale="1.02">
+      <div class="badge"><i class="fas fa-star"></i> توصية المحرر</div>
+      <div class="number">2</div>
+      <h2 class="app-title">MasterEmadAzan</h2>
+      <div class="app-sub">🕌 مواقيت الصلاة والوقت المتبقي</div>
+      <div class="desc">تطبيق لمعرفة مواقيت الصلاة اليومية والوقت المتبقي على الصلاة القادمة بواجهة سهلة وسريعة.</div>
+      <div class="screens">
+        <img src="https://res.cloudinary.com/dar1qf8p7/image/upload/v1780257610/az1_vtjwh3.jpg" alt="Azan Screen 1" class="gallery-img">
+        <img src="https://res.cloudinary.com/dar1qf8p7/image/upload/v1780257611/az2_vzsk1o.jpg" alt="Azan Screen 2" class="gallery-img">
+      </div>
+      <div class="free"><i class="fas fa-check-circle"></i> مجاني بالكامل - بدون إعلانات</div>
+      <a href="#" class="download"><i class="fas fa-download"></i> تحميل APK</a>
+    </div>
+
+    <!-- APP 3 -->
+    <div class="card" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-max-glare="0.3" data-tilt-scale="1.02">
+      <div class="number">3</div>
+      <h2 class="app-title">Coming Soon</h2>
+      <div class="app-sub">✨ قريباً تطبيق مميز</div>
+      <div class="desc">تطبيق تعليمي فريد قيد الإعداد لتقديم تجربة استثنائية.</div>
+      <div class="screens">
+        <div class="placeholder"><i class="fas fa-clock" style="font-size: 2rem;"></i> قريباً</div>
+        <div class="placeholder"><i class="fas fa-star-of-life" style="font-size: 2rem;"></i> قريباً</div>
+      </div>
+      <a href="#" class="download"><i class="fas fa-bell"></i> إشعار عند الإطلاق</a>
+    </div>
+
+    <!-- APP 4 -->
+    <div class="card" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-max-glare="0.3" data-tilt-scale="1.02">
+      <div class="number">4</div>
+      <h2 class="app-title">Coming Soon</h2>
+      <div class="app-sub">🎓 تطبيق خدمي متطور</div>
+      <div class="desc">تجربة جديدة بمحتوى تفاعلي متميز.</div>
+      <div class="screens">
+        <div class="placeholder"><i class="fas fa-magic" style="font-size: 2rem;"></i> معاينة قريباً</div>
+        <div class="placeholder"><i class="fas fa-chart-line" style="font-size: 2rem;"></i> تصميم حديث</div>
+      </div>
+      <a href="#" class="download"><i class="fas fa-envelope"></i> أخبرني عند الإطلاق</a>
+    </div>
+
+    <!-- APP 5 -->
+    <div class="card" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-max-glare="0.3" data-tilt-scale="1.02">
+      <div class="number">5</div>
+      <h2 class="app-title">Coming Soon</h2>
+      <div class="app-sub">📚 تعليم بلا حدود</div>
+      <div class="desc">محتوى رقمي متميز وحصص تفاعلية مجانية.</div>
+      <div class="screens">
+        <div class="placeholder"><i class="fas fa-crown" style="font-size: 2rem;"></i> قريباً جداً</div>
+        <div class="placeholder"><i class="fas fa-graduation-cap" style="font-size: 2rem;"></i> العليم الذكي</div>
+      </div>
+      <a href="#" class="download"><i class="fas fa-hourglass-half"></i> قريباً</a>
+    </div>
+  </div>
+
+  <!-- STATS SECTION -->
+  <div class="stats-bottom">
+    <div class="stats-container">
+      <div class="stat-item">
+        <span class="stat-number" id="statUsers">0</span>
+        <span class="stat-label">+ مستخدم</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="statApps">5</span>
+        <span class="stat-label">تطبيق</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="statRating">4.9</span>
+        <span class="stat-label">★ تقييم</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo-area">
+      <img class="footer-logo" src="https://res.cloudinary.com/dar1qf8p7/image/upload/v1780257025/elnaggar_sy5af2.png" alt="Elnaggar Logo">
+      <div class="copyright-text">
+        <i class="far fa-copyright"></i> 2025 Master Emad Elnaggar | جميع الحقوق محفوظة
+      </div>
+    </div>
+    <div class="footer-name">Master Emad Elnaggar</div>
+    <div class="footer-text">
+      <i class="fas fa-star-of-life"></i> نسعى لتقديم تطبيقات تعليمية وخدمية مجانية ذات جودة عالية <i class="fas fa-star-of-life"></i>
+    </div>
+    <hr>
+    <div style="font-size: 0.75rem; opacity: 0.7;">الفخامة  | عنوان</div>
+  </footer>
+</div>
+
+<!-- مكتبة LightGallery لمعاينة الصور -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightgallery/2.7.1/lightgallery.min.js"></script>
+
+<script>
+  // ========== 1. تأثير الكتابة التلقائي (Typing Effect) ==========
+  const phrases = [
+    "أهلاً بك في منصة Master Emad Enaggar ✨",
+    "أكثر من 28,000 مستخدم يثقون بنا 💎",
+    "تطبيقات مجانية واحترافية 📱",
+    "نخبة التطبيقات التعليمية 🎓"
+  ];
+  let phraseIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+  const typedOutput = document.getElementById('typed-output');
+  
+  function typeEffect() {
+    const currentPhrase = phrases[phraseIndex];
+    if (isDeleting) {
+      typedOutput.textContent = currentPhrase.substring(0, charIndex - 1);
+      charIndex--;
+    } else {
+      typedOutput.textContent = currentPhrase.substring(0, charIndex + 1);
+      charIndex++;
+    }
+    
+    if (!isDeleting && charIndex === currentPhrase.length) {
+      isDeleting = true;
+      setTimeout(typeEffect, 2000);
+      return;
+    }
+    
+    if (isDeleting && charIndex === 0) {
+      isDeleting = false;
+      phraseIndex = (phraseIndex + 1) % phrases.length;
+      setTimeout(typeEffect, 500);
+      return;
+    }
+    
+    const speed = isDeleting ? 60 : 100;
+    setTimeout(typeEffect, speed);
+  }
+  
+  typeEffect();
+
+  // ========== 2. تأثير 3D Tilt باستخدام Vanilla Tilt ==========
+  VanillaTilt.init(document.querySelectorAll(".card"), {
+    max: 8,
+    speed: 400,
+    glare: true,
+    "max-glare": 0.25,
+    scale: 1.02,
+    perspective: 1000,
+    gyroscope: true,
+  });
+
+  // ========== 3. تأثير البارالاكس عند التمرير ==========
+  const parallaxBg = document.querySelector('.parallax-bg');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.pageYOffset;
+    if (parallaxBg) {
+      parallaxBg.style.transform = `translateY(${scrolled * 0.35}px)`;
+    }
+  });
+
+  // ========== 4. تأثير ظهور البطاقات ==========
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+
+  document.querySelectorAll('.card').forEach(card => {
+    observer.observe(card);
+  });
+
+  // ========== 5. معاينة الصور (Lightbox) ==========
+  if (typeof lightGallery !== 'undefined') {
+    lightGallery(document.querySelector('.apps-grid'), {
+      selector: '.gallery-img',
+      download: false,
+      counter: true,
+      zoom: true,
+      actualSize: false,
+      hash: false
+    });
+  }
+
+  // ========== 6. عداد المستخدمين المتحرك ==========
+  const usersStat = document.getElementById('statUsers');
+  let usersCount = 0;
+  const targetUsers = 28400;
+  const duration = 2000;
+  const stepTime = 20;
+  const steps = duration / stepTime;
+  const increment = targetUsers / steps;
+  let currentStep = 0;
+
+  const counterInterval = setInterval(() => {
+    currentStep++;
+    usersCount += increment;
+    if (currentStep >= steps) {
+      usersCount = targetUsers;
+      clearInterval(counterInterval);
+    }
+    usersStat.innerText = Math.floor(usersCount).toLocaleString('ar-EG');
+  }, stepTime);
+
+  // ========== 7. إشعارات منبثقة أنيقة مع أيقونات متحركة ==========
+  const showToast = (message, icon = '✨') => {
+    const toast = document.createElement('div');
+    toast.innerHTML = `${icon} ${message} ${icon}`;
+    toast.style.position = 'fixed';
+    toast.style.bottom = '30px';
+    toast.style.left = '50%';
+    toast.style.transform = 'translateX(-50%) translateY(100px)';
+    toast.style.backgroundColor = 'rgba(0,0,0,0.85)';
+    toast.style.backdropFilter = 'blur(16px)';
+    toast.style.color = '#FFD966';
+    toast.style.fontWeight = 'bold';
+    toast.style.padding = '14px 32px';
+    toast.style.borderRadius = '60px';
+    toast.style.zIndex = '9999';
+    toast.style.fontFamily = 'Cairo, sans-serif';
+    toast.style.fontSize = '1rem';
+    toast.style.direction = 'rtl';
+    toast.style.border = '1px solid rgba(255,215,106,0.4)';
+    toast.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+    toast.style.whiteSpace = 'nowrap';
+    toast.style.transition = 'transform 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+    
+    document.body.appendChild(toast);
+    
+    // تأثير الظهور
+    setTimeout(() => {
+      toast.style.transform = 'translateX(-50%) translateY(0)';
+    }, 10);
+    
+    // تأثير الاختفاء
+    setTimeout(() => {
+      toast.style.transform = 'translateX(-50%) translateY(100px)';
+      setTimeout(() => {
+        toast.remove();
+      }, 300);
+    }, 2800);
+  };
+
+  // إضافة الإشعارات للأزرار
+  const btns = document.querySelectorAll('.download');
+  btns.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      if(this.getAttribute('href') === '#') {
+        e.preventDefault();
+        
+        // أيقونات مختلفة حسب الزر
+        let icon = '📱';
+        let message = 'رابط التحميل قيد التحضير قريباً';
+        
+        if (this.innerText.includes('إشعار')) {
+          icon = '🔔';
+          message = 'سنخبرك عند إطلاق التطبيق!';
+        } else if (this.innerText.includes('أخبرني')) {
+          icon = '📧';
+          message = 'سيصلك إشعار عند الإطلاق';
+        } else if (this.innerText.includes('قريباً')) {
+          icon = '⏳';
+          message = 'قيد التطوير.. انتظرونا قريباً';
+        }
+        
+        showToast(message, icon);
+        
+        // تأثير اهتزاز خفيف للزر
+        this.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+          this.style.transform = '';
+        }, 150);
+      }
+    });
+  });
+</script>
+</body>
+</html>
