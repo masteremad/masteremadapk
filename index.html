@@ -85,8 +85,8 @@
   }
 
   .logo {
-    width: 180px;
-    height: 180px;
+    width: 220px;
+    height: 220px;
     object-fit: contain;
     filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.5)) drop-shadow(0 8px 20px rgba(0,0,0,0.4));
     transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1), filter 0.3s;
@@ -520,8 +520,8 @@
       padding: 8px 0 20px;
     }
     .logo {
-      width: 130px;
-      height: 130px;
+      width: 150px;
+      height: 150px;
       margin-bottom: 5px;
     }
     h1 {
@@ -555,8 +555,8 @@
 
   @media (min-width: 769px) and (max-width: 1024px) {
     .logo {
-      width: 250px;
-      height: 250px;
+      width: 190px;
+      height: 190px;
     }
     .screens img, .placeholder {
       height: 240px;
@@ -588,7 +588,7 @@
   </header>
 
   <div class="apps-grid">
-    <!-- APP 1 -->
+    <!-- APP 1 - MasterEmadAge مع رابط التحميل -->
     <div class="card" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-max-glare="0.3" data-tilt-scale="1.02">
       <div class="badge"><i class="fas fa-fire"></i> الأكثر تحميلاً</div>
       <div class="number">1</div>
@@ -600,10 +600,10 @@
         <img src="https://res.cloudinary.com/dar1qf8p7/image/upload/v1780257610/age2_kg2p0t.jpg" alt="Age App Screen 2" class="gallery-img">
       </div>
       <div class="free"><i class="fas fa-check-circle"></i> مجاني بالكامل - بدون إعلانات</div>
-      <a href="#" class="download"><i class="fas fa-download"></i> تحميل APK</a>
+      <a href="https://github.com/masteremad/masteremadapk/releases/download/masteremadapk/MasterEmadAge.apk" class="download" target="_blank"><i class="fas fa-download"></i> تحميل APK</a>
     </div>
 
-    <!-- APP 2 -->
+    <!-- APP 2 - MasterEmadAzan مع رابط التحميل -->
     <div class="card" data-tilt data-tilt-max="8" data-tilt-glare="true" data-tilt-max-glare="0.3" data-tilt-scale="1.02">
       <div class="badge"><i class="fas fa-star"></i> توصية المحرر</div>
       <div class="number">2</div>
@@ -615,7 +615,7 @@
         <img src="https://res.cloudinary.com/dar1qf8p7/image/upload/v1780257611/az2_vzsk1o.jpg" alt="Azan Screen 2" class="gallery-img">
       </div>
       <div class="free"><i class="fas fa-check-circle"></i> مجاني بالكامل - بدون إعلانات</div>
-      <a href="#" class="download"><i class="fas fa-download"></i> تحميل APK</a>
+      <a href="https://github.com/masteremad/masteremadapk/releases/download/masteremadapk/MasterEmadAzan.apk" class="download" target="_blank"><i class="fas fa-download"></i> تحميل APK</a>
     </div>
 
     <!-- APP 3 -->
@@ -688,7 +688,7 @@
       <i class="fas fa-star-of-life"></i> نسعى لتقديم تطبيقات تعليمية وخدمية مجانية ذات جودة عالية <i class="fas fa-star-of-life"></i>
     </div>
     <hr>
-    <div style="font-size: 0.75rem; opacity: 0.7;">الفخامة  | عنوان</div>
+    <div style="font-size: 0.75rem; opacity: 0.7;">تصميم عصري فاخر | متوافق مع جميع الأجهزة</div>
   </footer>
 </div>
 
@@ -698,7 +698,7 @@
 <script>
   // ========== 1. تأثير الكتابة التلقائي (Typing Effect) ==========
   const phrases = [
-    "أهلاً بك في منصة Master Emad Enaggar ✨",
+    "أهلاً بك في منصة Master Emad Elnaggar ✨",
     "أكثر من 28,000 مستخدم يثقون بنا 💎",
     "تطبيقات مجانية واحترافية 📱",
     "نخبة التطبيقات التعليمية 🎓"
@@ -827,12 +827,10 @@
     
     document.body.appendChild(toast);
     
-    // تأثير الظهور
     setTimeout(() => {
       toast.style.transform = 'translateX(-50%) translateY(0)';
     }, 10);
     
-    // تأثير الاختفاء
     setTimeout(() => {
       toast.style.transform = 'translateX(-50%) translateY(100px)';
       setTimeout(() => {
@@ -841,14 +839,14 @@
     }, 2800);
   };
 
-  // إضافة الإشعارات للأزرار
+  // إضافة الإشعارات للأزرار التي ليس لها روابط
   const btns = document.querySelectorAll('.download');
   btns.forEach(btn => {
     btn.addEventListener('click', function(e) {
+      // إذا كان الرابط لا يزال # (للتطبيقات القادمة فقط)
       if(this.getAttribute('href') === '#') {
         e.preventDefault();
         
-        // أيقونات مختلفة حسب الزر
         let icon = '📱';
         let message = 'رابط التحميل قيد التحضير قريباً';
         
@@ -865,7 +863,6 @@
         
         showToast(message, icon);
         
-        // تأثير اهتزاز خفيف للزر
         this.style.transform = 'scale(0.98)';
         setTimeout(() => {
           this.style.transform = '';
